@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --rsb-emerald: #0b6e5c;
+  --rsb-emerald-deep: #074d40;
+  --rsb-amber: #f59e0b;
+  --rsb-amber-deep: #b45309;
+  --rsb-sage: #65a30d;
+  --rsb-ink: #0f172a;
+  --rsb-ink-2: #08121e;
+  --rsb-mist: #f3f7f6;
+  --rsb-cream: #fef3c7;
+  --line: #d5e2df;
+  --muted: #4b5d69;
+  --display: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --wrap: 1200px;
+}
+
+@theme inline {
+  --color-rsbemerald: #0b6e5c;
+  --color-rsbdeep: #074d40;
+  --color-rsbamber: #f59e0b;
+  --color-rsbsage: #65a30d;
+  --color-rsbink: #0f172a;
+  --color-rsbink2: #08121e;
+  --color-rsbmist: #f3f7f6;
+  --color-rsbcream: #fef3c7;
+  --font-display: var(--font-outfit), "Outfit", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--rsb-ink);
+    background: #fff;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-left: clamp(18px, 5vw, 32px);
+    padding-right: clamp(18px, 5vw, 32px);
+  }
+  :focus-visible {
+    outline: 3px solid var(--rsb-amber);
+    outline-offset: 3px;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--display);
+    font-weight: 700;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--rsb-emerald) 0%, var(--rsb-emerald-deep) 100%);
+    box-shadow: 0 14px 30px -14px rgba(11, 110, 92, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 20px 36px -14px rgba(11, 110, 92, 0.85);
+  }
+  .btn-amber {
+    color: #1c1302;
+    background: linear-gradient(135deg, #fcd34d 0%, var(--rsb-amber) 100%);
+    box-shadow: 0 14px 30px -14px rgba(245, 158, 11, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+  .btn-ghost {
+    color: var(--rsb-emerald-deep);
+    border: 1.5px solid currentColor;
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .btn-ghost:hover {
+    background: var(--rsb-mist);
+  }
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .shine:hover::after {
+    transform: translateX(120%);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rsb-emerald-deep);
+    background: #e2f2ee;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+  }
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 90;
+    background: linear-gradient(90deg, var(--rsb-emerald), var(--rsb-amber), var(--rsb-sage));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+}
+
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word > span {
+  display: inline-block;
+}
