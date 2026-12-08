@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  verification: { google: "google07464c8c60a81e7a" },
   other: { "google-adsense-account": ADSENSE_CLIENT },
 };
 
