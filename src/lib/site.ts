@@ -2,7 +2,7 @@ export const SITE_NAME = "RentalSetupBudget";
 export const SITE_DOMAIN = "RentalSetupBudget.com";
 export const SITE_URL = "https://rentalsetupbudget.com";
 export const SITE_EMAIL = "info@charlielingan.com";
-export const SITE_OWNER = "CARLOS LINGAN BORJA";
+export const SITE_OWNER = "CARLOS EDEN LINGAN BORJA";
 export const SITE_LOCATION = "Lima, Peru";
 export const ADSENSE_CLIENT = "ca-pub-1070738569472471";
 
@@ -111,7 +111,10 @@ export const organizationLd = {
 export const personLd = {
   "@type": "Person",
   "@id": `${SITE_URL}/#owner`,
-  name: SITE_OWNER,
+  name: "Carlos Eden Lingan Borja",
+  alternateName: "Charlie Lingan",
+  url: "https://charlielingan.com",
+  sameAs: ["https://charlielingan.com"],
   email: SITE_EMAIL,
   homeLocation: {
     "@type": "Place",

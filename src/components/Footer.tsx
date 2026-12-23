@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
-import { CLUSTERS, SITE_DOMAIN, SITE_EMAIL, SITE_OWNER } from "@/lib/site";
+import { CLUSTERS, SITE_DOMAIN, SITE_EMAIL } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -65,8 +64,24 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 text-[11px] text-slate-400">
-              Operated by {SITE_OWNER} · {SITE_EMAIL}
+            <p className="mt-4 text-xs leading-relaxed text-slate-300">
+              This website is owned by{" "}
+              <Link
+                href="/carlos-eden-lingan-borja/"
+                className="font-semibold text-white underline decoration-rsbamber/80 underline-offset-2 hover:text-rsbamber transition-colors"
+              >
+                CARLOS EDEN LINGAN BORJA
+              </Link>
+              .
+            </p>
+            <p className="mt-2 text-[11px] text-slate-400">
+              Contact:{" "}
+              <a
+                href={`mailto:${SITE_EMAIL}`}
+                className="hover:text-white underline underline-offset-2 transition-colors"
+              >
+                {SITE_EMAIL}
+              </a>
             </p>
           </div>
         </div>
